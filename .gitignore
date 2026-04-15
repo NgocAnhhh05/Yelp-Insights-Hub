@@ -23,4 +23,4 @@ src/SSAS/dagster_home/
 .vscode/
 .idea/
 
-database/*.sql
+database/postgres.sql
