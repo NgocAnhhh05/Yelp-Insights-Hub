@@ -51,15 +51,14 @@ To provide actionable insights for stakeholders, the processed data is visualize
 
 - Insight: Deep dive into the correlation between service quality and customer retention in the Philadelphia area.
 
-![alt text](image-1.png)
+![alt text](reports/figures/biz_health_overview.png)
 
 ### Google Looker Studio (Category Explorer):
 
 - Focus: "Top 10 Categories in Philadelphia" – Granular analysis of business domains.
 
 - Features: Real-time filtering, category heatmaps, and top-performing business listings.
-![alt text](image.png)
-
+![alt text](reports/figures/phila_category_analysis.png)
 
 -----
 
