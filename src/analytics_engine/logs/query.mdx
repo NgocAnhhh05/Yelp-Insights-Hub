@@ -1,0 +1,346 @@
+-- Nhóm 1: Phân tích tổng quan & Phân khúc thị trường
+-- 1. Phân tích ma trận chất lượng với giá cả
+-- Tạo một ma trận kết hợp Hạng mục Kinh doanh (Hàng) và Khoảng giá (Cột). Hiển thị đồng thời Chất lượng Vượt trội (Deviation) và Độ phổ biến (Review Count) cho mỗi ô.
+SELECT
+    {
+        [Measures].[Review vs. Business Deviation],
+        [Measures].[Review Count],
+        [Measures].[Average Stars]
+    } ON 0,
+    NON EMPTY (
+        [Business].[Category].[category].Members *
+        [Business].[Price Range].[price_range].Members
+    ) ON 1
+FROM [Yelp Reviews Cube]
+
+
+-- 2. Phân tích một Phân khúc Cụ thể (Thao tác: SLICE, DICE)
+-- Mục tiêu: Phân tích chất lượng và tương tác của các "Nhà hàng" tại "St Petersburg" theo khoảng giá.
+SELECT
+  {
+    [Measures].[Average Stars],
+    [Measures].[Engagement Rate],
+    [Measures].[Review Count]
+  } ON 0,
+  NON EMPTY [Business].[Price Range].[price_range].Members ON 1
+  FROM [Yelp Reviews Cube]
+  WHERE (
+    [Business].[Category].[category].&[Restaurants],
+    [Business].[Geography].[city].&[St Petersburg]
+  )
+
+-- 3. Top 5 Hạng mục có tương tác cao nhất
+-- Tìm 5 hạng mục kinh doanh ([category]) "hot" nhất, tức là nơi các review nhận được tổng điểm tương tác (Useful + Funny + Cool) cao nhất.
+SELECT
+  {
+    [Measures].[Engagement Score],
+    [Measures].[Review Count],
+    [Measures].[Total Useful],
+    [Measures].[Total Funny],
+    [Measures].[Total Cool]
+  } ON 0,
+  TOPCOUNT(
+    [Business].[Category].[category].Members,
+    5,
+    [Measures].[Engagement Score]
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+-- Nhóm 2: Phân tích và xếp hạng người dùng
+-- 4. Top 10 user dễ tính và top 10 user khó tính
+
+
+WITH
+    SET [Top 10 Fans] AS
+        TOPCOUNT(
+            [User].[User Name].[user_name].Members, 10,
+            [Measures].[Review vs. User Deviation]
+        )
+    SET [Top 10 Critics] AS
+        BOTTOMCOUNT(
+            [User].[User Name].[user_name].Members, 10,
+            [Measures].[Review vs. User Deviation]
+        )
+SELECT
+    {
+        [Measures].[Review vs. User Deviation],
+        [Measures].[User Avg Stars (Context)]
+    } ON 0,
+    ORDER(
+        UNION([Top 10 Fans], [Top 10 Critics]),
+        [Measures].[Review vs. User Deviation], BDESC
+    ) ON 1
+FROM [Yelp Reviews Cube]
+
+
+
+
+
+-- 5. Tìm Top 10 User vừa "Uy tín" vừa "Tích cực"
+WITH
+    -- 1. Lọc ra tập hợp các user "uy tín"
+    SET [Reputable Users] AS
+        Filter(
+            [User].[User Name].[user_name].Members,
+            [Measures].[User Avg Stars (Context)] >= 4.0
+        )
+SELECT
+    {
+        [Measures].[User Avg Stars (Context)],
+        [Measures].[Review Count],
+        [Measures].[Engagement Rate]
+    } ON 0,
+    -- 2. Tìm Top 10 trong nhóm "uy tín" dựa trên số lượng review
+    TOPCOUNT(
+        [Reputable Users],
+        10,
+        [Measures].[Review Count]
+    ) ON 1
+
+FROM [Yelp Reviews Cube]
+
+
+
+-- 6. Phân tích chi tiết các User tham gia năm 2004 và 2022 (những user tham gia đầu tiên và những user tham gia gần đây nhất)
+SELECT
+  {
+    [Measures].[User Avg Stars (Context)],
+    [Measures].[Review vs. User Deviation]
+  } ON 0,
+  NON EMPTY (
+    {
+      [User].[Yelping Since Year].[yelping_since].&[2004],
+      [User].[Yelping Since Year].[yelping_since].&[2022]
+    } * [User].[User Name].[user_name].Members
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+
+
+-- Nhóm 3: Phân tích nâng cao theo ngữ cảnh và xu hướng
+
+-- 7.  Phân tích tăng trưởng YoY cho top 3 thành phố trong tiểu bang hoạt động tốt nhất
+WITH
+Set [Top State] AS TopCount(
+  [Business].[Geography].[state].Members,
+  1,
+  [Measures].[Review Count]
+)
+Set [Top 3 Cities in Top State] AS TopCount(
+  [Top State].Item(
+    0
+  ).Children,
+  3,
+  [Measures].[Review Count]
+)
+SELECT
+  {
+    [Measures].[Review Count],
+    [Measures].[Review Count (PY)],
+    [Measures].[Review Count (YoY Growth)]
+  } ON 0,
+  NON EMPTY (
+    [Top 3 Cities in Top State] * [Date].[Calendar].[year].Members
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+
+-- 8.  Tìm Top 3 Tháng có Chất lượng Cao nhất cho Từng Năm
+
+SELECT
+  {
+    [Measures].[Average Stars],
+    [Measures].[Review Count]
+  } ON 0,
+  NON EMPTY UNION(
+    TOPCOUNT(
+      Descendants(
+        [Date].[Calendar].[year].&[2020],
+        [Date].[Calendar].[month]
+      ),
+      3,
+      [Measures].[Average Stars]
+    ),
+    UNION(
+      TOPCOUNT(
+        Descendants(
+          [Date].[Calendar].[year].&[2021],
+          [Date].[Calendar].[month]
+        ),
+        3,
+        [Measures].[Average Stars]
+      ),
+      TOPCOUNT(
+        Descendants(
+          [Date].[Calendar].[year].&[2022],
+          [Date].[Calendar].[month]
+        ),
+        3,
+        [Measures].[Average Stars]
+      )
+    )
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+
+-- 9. Tìm Top 5 địa điểm đắt tiền được đánh giá cao nhất
+SELECT
+  {
+    [Measures].[Average Stars],
+    [Measures].[Business Avg Stars (Context)],
+    [Measures].[Review Count]
+  } ON 0,
+  NON EMPTY TopCount(
+    [Business].[Geography].[address].Members,
+    5,
+    [Measures].[Average Stars]
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+  WHERE (
+    [Business].[Price Range].[price_range].&[4]
+  )
+
+-- 10. Tăng trưởng (YoY) của 5 Hạng mục hàng đầu (Top 5 Categories)
+-- Xác định 5 hạng mục (`[category]`) có `[Review Count]` cao nhất, sau đó hiển thị sự tăng trưởng (`[Review Count (YoY Growth)]`) của 5 hạng mục đó qua từng năm (`[year]`).
+WITH
+    SET [Top 5 Categories] AS
+        TOPCOUNT(
+            [Business].[Category].[category].Members, 5,
+            [Measures].[Review Count]
+        )
+SELECT
+    {
+        [Measures].[Review Count],
+        [Measures].[Review Count (PY)],
+        [Measures].[Review Count (YoY Growth)]
+    } ON 0,
+    NON EMPTY (
+        [Top 5 Categories] *
+        [Date].[Calendar].[year].Members
+    ) ON 1
+FROM [Yelp Reviews Cube]
+
+-- Nhóm 4: Phân tích Hiệu suất & Lãnh đạo Thị trường
+
+-- 11. Xác định Top 3 doanh nghiệp dẫn đầu (nhiều review nhất) bên trong mỗi hạng mục trong Top 5 hạng mục phổ biến nhất.
+WITH
+Set [Top 5 Categories] AS TOPCOUNT(
+  [Business].[Category].[category].Members,
+  5,
+  [Measures].[Review Count]
+)
+SELECT
+  {
+    [Measures].[Review Count],
+    [Measures].[Average Stars]
+  } ON 0,
+  NON EMPTY GENERATE(
+    [Top 5 Categories],
+    [Business].[Category].CurrentMember * TOPCOUNT(
+      [Business].[Business Name].[business_name].Members,
+      3,
+      [Measures].[Review Count]
+    )
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+-- 12. Top 3 Doanh nghiệp Dẫn đầu trong Từng Phân khúc Giá
+SELECT
+  {
+    [Measures].[Review Count],
+    [Measures].[Average Stars]
+  } ON 0,
+  NON EMPTY GENERATE(
+    [Business].[Price Range].[price_range].Members,
+    [Business].[Price Range].CurrentMember * TOPCOUNT(
+      Filter(
+        [Business].[Business Name].[business_name].Members,
+        (
+          [Measures].[Review Count],
+          [Business].[Price Range].CurrentMember
+        ) > 0
+      ),
+      3,
+      [Measures].[Review Count]
+    )
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+  WHERE (
+    [Business].[Category].[category].&[Restaurants]
+  )
+
+--13. Top 10 Doanh nghiệp được yêu thích nhất đã đóng cửa
+SELECT
+  {
+    [Measures].[Review Count],
+    [Measures].[Average Stars],
+    [Measures].[Business Avg Stars (Context)]
+  } ON 0,
+  NON EMPTY TOPCOUNT(
+    [Business].[Business Name].[business_name].Members,
+    10,
+    [Measures].[Review Count]
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+  WHERE (
+    [Business].[Is Open].[is_open].&[False]
+  )
+
+
+-- 14. Top 10 Hạng mục "Sôi nổi" nhất ngoài Ngành Nhà hàng
+
+WITH
+Set [NonRestaurantCategories] AS Except(
+  [Business].[Category].[category].Members,
+  {
+    [Business].[Category].[category].&[Restaurants]
+  }
+)
+SELECT
+  {
+    [Measures].[Engagement Score],
+    [Measures].[Review Count],
+    [Measures].[Average Stars]
+  } ON 0,
+  NON EMPTY TOPCOUNT(
+    [NonRestaurantCategories],
+    10,
+    [Measures].[Engagement Score]
+  ) ON 1
+  FROM [Yelp Reviews Cube]
+
+
+-- 15. Tìm ra 5 chi nhánh "7-Eleven" tại Florida có "Điểm cân bằng" cao nhất, được tính bằng cách nhân Average Stars với Review Count.
+
+WITH
+ Member [Measures].[Balanced Score] AS IIF(
+  [Measures].[Review Count] > 0,
+  [Measures].[Average Stars] * [Measures].[Review Count],
+  NULL
+)
+SELECT
+  {
+    [Measures].[Balanced Score],
+    [Measures].[Review Count],
+    [Measures].[Average Stars]
+  } ON 0,
+  NON EMPTY TOPCOUNT(
+    Filter(
+      Descendants(
+        [Business].[Geography].[state].&[FL],
+        [Business].[Geography].[address]
+      ),
+      Ancestor(
+        [Business].[Geography].CurrentMember,
+        [Business].[Geography].[business_name]
+      ).Name = "7-Eleven"
+    ),
+    5,
+    [Measures].[Balanced Score]
+  ) ON 1
+  FROM [Yelp Reviews Cube]

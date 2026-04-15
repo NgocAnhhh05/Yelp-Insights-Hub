@@ -1,0 +1,11 @@
+dagster-dbt==0.24.0
+dagster-postgres==0.24.0
+dagster-webserver==1.8.0
+dagster==1.8.0
+dbt-postgres==1.8.2
+pandas==2.2.0
+python-dotenv==1.0.0
+# Atoti với extra [jdbc]
+atoti[jdbc]==0.9.10
+sqlalchemy==2.0.28
+psycopg2-binary==2.9.9

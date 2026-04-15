@@ -1,0 +1,39 @@
+# File: yelp/dbt_yelp/dbt_project.yml
+
+name: 'yelp_dbt_project'
+version: '1.0.0'
+config-version: 2
+
+# Trỏ đến profile 'yelp' đã định nghĩa trong ~/.dbt/profiles.yml
+profile: 'yelp'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  # Áp dụng cho TẤT CẢ các model trong project này
+  yelp_dbt_project:
+    # Bật tính năng tạo constraint vật lý (PK, FK) nếu dùng package dbt_constraints
+    +dbt_constraints_enabled: true
+
+    # 1. Cấu hình cho thư mục 'staging' (Lớp Silver)
+    staging:
+      # Buộc tất cả các model trong thư mục này phải được tạo dưới dạng BẢNG (TABLE).
+      # Đây là một cách tiếp cận khác và rất vững chắc để giải quyết lỗi dependency.
+      materialized: table
+      # Đặt schema một cách tường minh.
+      schema: silver
+
+    # 2. Cấu hình cho thư mục 'marts' (Lớp Gold)
+    marts:
+      materialized: table
+      schema: gold
+

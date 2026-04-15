@@ -1,0 +1,14 @@
+version: 2
+
+# Định nghĩa kết nối tới database postgres của chúng ta
+sources:
+  - name: yelp_bronze # Đặt một tên dễ nhớ cho nguồn này
+    # Thông tin này sẽ được lấy từ file profiles.yml của bạn
+    database: yelp_db
+    schema: bronze
+
+    # Liệt kê các bảng thô mà chúng ta sẽ sử dụng
+    tables:
+      - name: bronze_business
+      - name: bronze_review
+      - name: bronze_user

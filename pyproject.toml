@@ -1,0 +1,35 @@
+# File: yelp/pyproject.toml
+
+[tool.poetry]
+name = "yelp"
+version = "0.1.0"
+description = "A complete ELT project for Yelp data using Dagster, dbt, and Postgres."
+authors = ["MinhTienNguyen05 <mintinnguyen@gmail.com>"]
+
+packages = [{include = "yelp_dagster"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+
+#dagster
+dagster = "^1.8.0"
+dagster-webserver = "^1.8.0"
+dagster-postgres = "^0.24.0"
+dagster-dbt = "^0.24.0"
+
+#dbt
+dbt-postgres = "~1.8.2"
+
+# Data processing
+pandas = "^2.2.0"
+python-dotenv = "^1.0.0"
+
+atoti = {extras = ["jdbc"], version = "^0.9.10"}
+sqlalchemy = "^2.0.28"
+psycopg2-binary = "^2.9.9"
+
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+

@@ -1,0 +1,83 @@
+[0m19:39:06.662061 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1147b8250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x114760790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1147d0f10>]}
+
+
+============================== 19:39:06.670611 | 3f1e1f0c-0aa2-4584-b133-12e716a98c09 ==============================
+[0m19:39:06.670611 [info ] [MainThread]: Running with dbt=1.8.8
+[0m19:39:06.670838 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/Users/minhtien/.dbt', 'debug': 'False', 'warn_error': 'None', 'log_path': 'logs', 'version_check': 'True', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt init dbt_yelp', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'True'}
+[0m19:39:06.693016 [debug] [MainThread]: Starter project path: /Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/include/starter_project
+[0m19:39:06.695370 [info ] [MainThread]: 
+Your new dbt project "dbt_yelp" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m19:39:06.695550 [info ] [MainThread]: Setting up your profile.
+[0m19:43:06.158909 [error] [MainThread]: Encountered an error:
+
+[0m19:43:06.163865 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/cli/requires.py", line 138, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/cli/requires.py", line 101, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/cli/main.py", line 470, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/task/init.py", line 347, in run
+    self.setup_profile(profile_name)
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/task/init.py", line 263, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/task/init.py", line 180, in create_profile_from_target
+    self.create_profile_from_profile_template(profile_template, profile_name)
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/task/init.py", line 164, in create_profile_from_profile_template
+    target = self.generate_target_from_input(prompts, initial_target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/dbt/task/init.py", line 130, in generate_target_from_input
+    target[key] = click.prompt(
+                  ^^^^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/click/termui.py", line 168, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/minhtien/Library/Caches/pypoetry/virtualenvs/yelp-dp9LcKj5-py3.11/lib/python3.11/site-packages/click/termui.py", line 151, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m19:43:06.170952 [debug] [MainThread]: Resource report: {"command_name": "init", "command_wall_clock_time": 239.53654, "process_user_time": 1.538316, "process_kernel_time": 0.225101, "process_mem_max_rss": "145899520", "command_success": false, "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m19:43:06.172027 [debug] [MainThread]: Command `dbt init` failed at 19:43:06.171871 after 239.54 seconds
+[0m19:43:06.172587 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1147d1b90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1147d0dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102e083d0>]}
+[0m19:43:06.173109 [debug] [MainThread]: Flushing usage events
+[0m19:43:37.591816 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba53210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10b9ee810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba67190>]}
+
+
+============================== 19:43:37.593278 | bd578666-60d5-4ac4-9942-839a8ce86059 ==============================
+[0m19:43:37.593278 [info ] [MainThread]: Running with dbt=1.8.8
+[0m19:43:37.593496 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/Users/minhtien/.dbt', 'debug': 'False', 'fail_fast': 'False', 'log_path': 'logs', 'warn_error': 'None', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt init dbt_yelp', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m19:43:37.596634 [info ] [MainThread]: A project called dbt_yelp already exists here.
+[0m19:43:37.597627 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.033387624, "process_user_time": 0.926805, "process_kernel_time": 0.060042, "process_mem_max_rss": "121176064", "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m19:43:37.597842 [debug] [MainThread]: Command `dbt init` succeeded at 19:43:37.597801 after 0.03 seconds
+[0m19:43:37.598006 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba67450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10ba66e10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1049bb390>]}
+[0m19:43:37.598156 [debug] [MainThread]: Flushing usage events
+[0m19:43:44.965654 [debug] [MainThread]: Error sending anonymous usage statistics. Disabling tracking for this execution. If you wish to permanently disable tracking, see: https://docs.getdbt.com/reference/global-configs#send-anonymous-usage-stats.
+[0m19:45:59.856088 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cb1990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109cb1610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d1e810>]}
+
+
+============================== 19:45:59.857887 | 5dde1372-d9df-478a-b3da-c49b0ec3f5a6 ==============================
+[0m19:45:59.857887 [info ] [MainThread]: Running with dbt=1.8.8
+[0m19:45:59.858133 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'log_path': 'logs', 'profiles_dir': '/Users/minhtien/.dbt', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'static_parser': 'True', 'introspect': 'True', 'log_format': 'default', 'target_path': 'None', 'invocation_command': 'dbt init dbt_yelp', 'send_anonymous_usage_stats': 'True'}
+[0m19:45:59.861517 [info ] [MainThread]: A project called dbt_yelp already exists here.
+[0m19:45:59.862654 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.034979668, "process_user_time": 0.929058, "process_kernel_time": 0.064855, "process_mem_max_rss": "118865920", "process_in_blocks": "0", "process_out_blocks": "0"}
+[0m19:45:59.862843 [debug] [MainThread]: Command `dbt init` succeeded at 19:45:59.862806 after 0.04 seconds
+[0m19:45:59.862987 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d1e590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109853f10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x102d8f350>]}
+[0m19:45:59.863121 [debug] [MainThread]: Flushing usage events
+[0m19:46:06.415954 [debug] [MainThread]: Error sending anonymous usage statistics. Disabling tracking for this execution. If you wish to permanently disable tracking, see: https://docs.getdbt.com/reference/global-configs#send-anonymous-usage-stats.

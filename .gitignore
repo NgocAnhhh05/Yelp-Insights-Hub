@@ -1,0 +1,25 @@
+# Python & Poetry
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# dbt
+src/SSAS/dbt_yelp/target/
+src/SSAS/dbt_yelp/dbt_packages/
+src/SSAS/dbt_yelp/logs/
+
+# Dagster
+src/SSAS/dagster_home/
+*.gpickle
+
+# Atoti & Jupyter
+.ipynb_checkpoints/
+*.bin
+*.dat
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+

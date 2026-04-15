@@ -1,0 +1,20 @@
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84995 - LOGS_CAPTURED - Started capturing logs in process (pid: 84995).
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84995 - bronze_user - STEP_START - Started execution of step "bronze_user".
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user - Starting to load data from yelp_academic_dataset_user_2020.json into bronze.bronze_user...
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user - Connecting to PostgreSQL host: localhost
+[32m2025-11-22 09:16:45 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user - First chunk. Writing with mode 'replace' to create/replace table.
+[32m2025-11-22 09:16:55 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 50000
+[32m2025-11-22 09:17:03 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 100000
+[32m2025-11-22 09:17:09 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 150000
+[32m2025-11-22 09:17:16 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 200000
+[32m2025-11-22 09:17:23 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 250000
+[32m2025-11-22 09:17:29 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 300000
+[32m2025-11-22 09:17:36 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 350000
+[32m2025-11-22 09:17:43 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 400000
+[32m2025-11-22 09:17:49 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 450000
+[32m2025-11-22 09:17:56 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 50000. Total loaded: 500000
+[32m2025-11-22 09:18:01 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user -   ... Loaded batch of 48968. Total loaded: 548968
+[32m2025-11-22 09:18:01 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_user - Finished loading 548968 records into bronze.bronze_user.
+[32m2025-11-22 09:18:01 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84995 - bronze_user - STEP_OUTPUT - Yielded output "result" of type "Nothing". (Type check passed).
+[32m2025-11-22 09:18:01 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84995 - bronze_user - ASSET_MATERIALIZATION - Materialized value bronze_user.
+[32m2025-11-22 09:18:01 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84995 - bronze_user - STEP_SUCCESS - Finished execution of step "bronze_user" in 1m17s.

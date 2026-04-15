@@ -1,0 +1,103 @@
+version: 2
+
+
+models:
+ # --- Bảng DIM_DATE ---
+ - name: dim_date
+   description: "Bảng dimension chứa thông tin ngày tháng, tạo từ generate_series."
+   columns:
+     - name: date_sk
+       description: "Khóa thay thế cho ngày (YYYYMMDD)."
+       tests:
+         - unique
+         - not_null
+     - name: month
+       tests:
+         - accepted_values:
+             values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+     - name: quarter
+       tests:
+         - accepted_values:
+             values: [1, 2, 3, 4]
+
+
+ # --- Bảng DIM_USER ---
+ - name: dim_user
+   description: "Bảng dimension chứa thông tin người dùng."
+   columns:
+     - name: user_sk
+       description: "Khóa thay thế cho người dùng (hash của user_id)."
+       tests:
+         - unique
+         - not_null
+     - name: user_id
+       description: "Khóa nghiệp vụ (business key) từ nguồn."
+       tests:
+         - unique
+         - not_null
+
+
+ # --- Bảng DIM_BUSINESS ---
+ - name: dim_business
+   description: "Bảng dimension chứa thông tin doanh nghiệp."
+   columns:
+     - name: business_sk
+       description: "Khóa thay thế cho doanh nghiệp (hash của business_id)."
+       tests:
+         - unique
+         - not_null
+     - name: business_id
+       description: "Khóa nghiệp vụ (business key) từ nguồn."
+       tests:
+         - unique
+         - not_null
+
+
+ # --- Bảng FACT_REVIEWS ---
+ - name: fact_review
+   description: "Bảng fact chứa thông tin về các lượt review."
+   columns:
+     - name: review_id
+       description: "Khóa nghiệp vụ của review."
+       tests:
+         - unique
+         - not_null
+
+
+     # === CÁC KHÓA NGOẠI (ĐÃ SỬA CÚ PHÁP) ===
+     - name: date_sk
+       description: "Khóa ngoại tham chiếu đến dim_date (phải là YYYYMMDD)."
+       tests:
+         - not_null
+         # CÚ PHÁP MỚI: Dùng 'relationships' (số nhiều) và lồng các tham số vào trong.
+         - relationships:
+             to: ref('dim_date')
+             field: date_sk
+
+
+     - name: user_sk
+       description: "Khóa ngoại tham chiếu đến dim_user."
+       tests:
+         - not_null
+         # CÚ PHÁP MỚI
+         - relationships:
+             to: ref('dim_user')
+             field: user_sk
+
+
+     - name: business_sk
+       description: "Khóa ngoại tham chiếu đến dim_business."
+       tests:
+         - not_null
+         # CÚ PHÁP MỚI
+         - relationships:
+             to: ref('dim_business')
+             field: business_sk
+
+
+     # === Test logic nghiệp vụ ===
+     - name: review_stars
+       description: "Số sao đánh giá (1 đến 5)"
+       tests:
+         - accepted_values:
+             values: [1, 2, 3, 4, 5]

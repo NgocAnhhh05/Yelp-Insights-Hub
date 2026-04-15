@@ -1,0 +1,12 @@
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84993 - LOGS_CAPTURED - Started capturing logs in process (pid: 84993).
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84993 - bronze_business - STEP_START - Started execution of step "bronze_business".
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business - Starting to load data from yelp_academic_dataset_business_2020.json into bronze.bronze_business...
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business - Connecting to PostgreSQL host: localhost
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business - First chunk. Writing with mode 'replace' to create/replace table.
+[32m2025-11-22 09:16:48 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business -   ... Loaded batch of 50000. Total loaded: 50000
+[32m2025-11-22 09:16:52 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business -   ... Loaded batch of 50000. Total loaded: 100000
+[32m2025-11-22 09:16:53 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business -   ... Loaded batch of 12512. Total loaded: 112512
+[32m2025-11-22 09:16:53 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_business - Finished loading 112512 records into bronze.bronze_business.
+[32m2025-11-22 09:16:53 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84993 - bronze_business - STEP_OUTPUT - Yielded output "result" of type "Nothing". (Type check passed).
+[32m2025-11-22 09:16:53 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84993 - bronze_business - ASSET_MATERIALIZATION - Materialized value bronze_business.
+[32m2025-11-22 09:16:53 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84993 - bronze_business - STEP_SUCCESS - Finished execution of step "bronze_business" in 9.8s.

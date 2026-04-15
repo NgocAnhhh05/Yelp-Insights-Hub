@@ -1,0 +1,34 @@
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84994 - LOGS_CAPTURED - Started capturing logs in process (pid: 84994).
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84994 - bronze_review - STEP_START - Started execution of step "bronze_review".
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review - Starting to load data from yelp_academic_dataset_review_2020.json into bronze.bronze_review...
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review - Connecting to PostgreSQL host: localhost
+[32m2025-11-22 09:16:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review - First chunk. Writing with mode 'replace' to create/replace table.
+[32m2025-11-22 09:16:47 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 50000
+[32m2025-11-22 09:16:50 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 100000
+[32m2025-11-22 09:16:52 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 150000
+[32m2025-11-22 09:16:55 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 200000
+[32m2025-11-22 09:16:58 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 250000
+[32m2025-11-22 09:17:01 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 300000
+[32m2025-11-22 09:17:03 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 350000
+[32m2025-11-22 09:17:06 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 400000
+[32m2025-11-22 09:17:08 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 450000
+[32m2025-11-22 09:17:11 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 500000
+[32m2025-11-22 09:17:13 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 550000
+[32m2025-11-22 09:17:16 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 600000
+[32m2025-11-22 09:17:19 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 650000
+[32m2025-11-22 09:17:22 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 700000
+[32m2025-11-22 09:17:24 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 750000
+[32m2025-11-22 09:17:27 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 800000
+[32m2025-11-22 09:17:30 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 850000
+[32m2025-11-22 09:17:32 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 900000
+[32m2025-11-22 09:17:35 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 950000
+[32m2025-11-22 09:17:38 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 1000000
+[32m2025-11-22 09:17:41 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 1050000
+[32m2025-11-22 09:17:44 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 1100000
+[32m2025-11-22 09:17:46 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 1150000
+[32m2025-11-22 09:17:49 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 50000. Total loaded: 1200000
+[32m2025-11-22 09:17:50 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review -   ... Loaded batch of 4411. Total loaded: 1204411
+[32m2025-11-22 09:17:50 +0700[0m - dagster - [34mINFO[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - bronze_review - Finished loading 1204411 records into bronze.bronze_review.
+[32m2025-11-22 09:17:50 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84994 - bronze_review - STEP_OUTPUT - Yielded output "result" of type "Nothing". (Type check passed).
+[32m2025-11-22 09:17:50 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84994 - bronze_review - ASSET_MATERIALIZATION - Materialized value bronze_review.
+[32m2025-11-22 09:17:50 +0700[0m - dagster - [34mDEBUG[0m - __ASSET_JOB - a550dd5c-4db5-453c-bbfe-cd014f2df89a - 84994 - bronze_review - STEP_SUCCESS - Finished execution of step "bronze_review" in 1m6s.
