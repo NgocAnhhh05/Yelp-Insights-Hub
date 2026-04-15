@@ -1,16 +1,16 @@
-# Python & Poetry
+"# Python & Poetry
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
 
 # dbt
-src/SSAS/dbt_yelp/target/
-src/SSAS/dbt_yelp/dbt_packages/
-src/SSAS/dbt_yelp/logs/
+src/**/dbt_yelp/target/
+src/**/dbt_yelp/dbt_packages/
+src/**/dbt_yelp/logs/
 
 # Dagster
-src/SSAS/dagster_home/
+src/**/dagster_home/
 *.gpickle
 
 # Atoti & Jupyter
